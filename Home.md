@@ -47,18 +47,12 @@ x_init =
 p_init =
 
 % -- State Vector
-x_user = {     zm(1) 'state';...
-               zm(2) 'state';...
-           p_init(1) 'parameter';...
-           p_init(2) 'parameter'};
+x_user = {     zm(1) 'state'     'lognormal';...
+               zm(2) 'state'     'lognormal';...
+           p_init(1) 'parameter' 'lognormal';...
+           p_init(2) 'parameter' 'lognormal'};
         
 
-% -- State Vector
-x_user = {     zm(1) 'state';...
-               zm(2) 'state';...
-           p_init(1) 'parameter';...
-           p_init(2) 'parameter'};
-        
 % -- State Estimator Variance and Covariance Matrix
 P_user = 
 
@@ -147,7 +141,8 @@ tm = t_sim_start:dt_sim:t_sim_end;
 
 ## User UKF Design
 
-### Parameter Initialization 
+###State Design
+#### Parameter Initialization 
 This is for aiding in making the state vector.
 ```
 x_init =
@@ -155,7 +150,7 @@ p_init =
 ```
 It is optional to use.
 
-### State Vector
+#### State Vector
 ```
 x_user = { state_init, type, distribution_type }
 ```
@@ -170,3 +165,26 @@ x_user = {     zm(1) 'state'      'lognormal';...
            p_init(1) 'parameter'  'lognormal';...
            p_init(2) 'parameter'  'lognormal'};
 ```
+
+####System Covariance Matrix
+This is the initial variance and covariance of the initial state in the state vector.
+```
+P_user = 
+```
+If these are guesses, set to high-ish values.
+You only need to set the diagonal values.
+
+example
+```
+P_user = [[  10.0     0.0     0.0     0.0    ];...
+          [   0.0    10.0     0.0     0.0    ];...
+          [   0.0     0.0    10.0     0.0    ];...
+          [   0.0     0.0     0.0    10.0    ]];
+```
+
+###Process Design
+Give a handle to your process model here
+```
+process_model_function__user =
+```
+The function must take
