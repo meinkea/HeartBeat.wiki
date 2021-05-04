@@ -7,7 +7,8 @@ This goes through the basic setup process for running the UKF.
 
 To help get you started, there is a template for the information that needs to be provided called "template.txt"
 
-`%%
+```
+%%
 %==========================================================================
 %========================= User  System Setup =============================
 %==========================================================================
@@ -95,7 +96,7 @@ kappa =
 
 
 % === End of User Input ===
-`
+```
 
 
 
