@@ -2,6 +2,7 @@ Welcome to the HeartBeat wiki!
 
 This goes through the basic setup process for running the UKF.
 
+#### Table of contents
 
 # Setup
 
@@ -104,7 +105,7 @@ kappa =
 % === End of User Input ===
 ```
 
-## Import User System Directory
+### Import User System Directory
 
 The first line provides a way to import your specific implementation.
 ```
