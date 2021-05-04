@@ -153,7 +153,7 @@ p_init =
 ```
 It is optional to use.
 
-## State Vector
+### State Vector
 ```
 x_user = { state_init, type, distribution_type }
 ```
