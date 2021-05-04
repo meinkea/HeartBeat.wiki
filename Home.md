@@ -5,7 +5,9 @@ This goes through the basic setup process for running the UKF.
 
 # Setup
 
-To help get you started, there is a template for the information that needs to be provided called "template.txt"
+To help get you started, there is a template for the information that needs to be provided called "template.txt".
+
+The file looks like this...
 
 ```
 %%
@@ -40,11 +42,15 @@ zm =
 % STATE DESIGN
 
 % -- Parameter Initialization
-dmeas = [];
-A = [];
-p_init = [];
+x_init =
+p_init =
 
-p_init = 
+% -- State Vector
+x_user = {     zm(1) 'state';...
+               zm(2) 'state';...
+           p_init(1) 'parameter';...
+           p_init(2) 'parameter'};
+        
 
 % -- State Vector
 x_user = {     zm(1) 'state';...
@@ -98,8 +104,66 @@ kappa =
 % === End of User Input ===
 ```
 
+## Import User System Directory
+
+The first line provides a way to import your specific implementation.
+```
+addpath('./simulation/XXX/');
+```
+Replace XXX with your folder name.  This folder should be kept in the `simulation` folder.
 
 
+### Measurement Time
+Currently, this UKF is for batch preprocessing purposes.  Because of this, this is where you tell where the time stamps are for when measurements were generated.
 
+Time of first measurement (start of simulation)
+```
+t_sim_start =          % start time
+```
+Typically you can set this to zero.
 
+The time of last measurement (end of simulation)
+```
+t_sim_end   =          % end time
+```
 
+The time between simulated measurements
+```
+dt_sim      =          % time between measurements
+```
+Matlab's ODE solvers will take a step size that it thinks is appropriate, regardless of what is set here, and interpolate for the step size you defined.
+
+Measurement timestamp array
+```
+tm = 
+```
+Unless you are doing something special in particular, it is recommended to set `tm` as follows
+```
+tm = t_sim_start:dt_sim:t_sim_end;
+```
+
+## User UKF Design
+
+### Parameter Initialization 
+This is for aiding in making the state vector.
+```
+x_init =
+p_init =
+```
+It is optional to use.
+
+## State Vector
+```
+x_user = { state_init, type, distribution_type }
+```
+`state_init` can be any reasonable value.  States can typically use the first measurement as an initial value.
+`type` can be 'state' or 'parameter'
+`distribution_type` can be 'gaussian' or 'lognormal'
+
+Here is an example
+```
+x_user = {     zm(1) 'state'      'lognormal';...
+               zm(2) 'state'      'lognormal';...
+           p_init(1) 'parameter'  'lognormal';...
+           p_init(2) 'parameter'  'lognormal'};
+```
