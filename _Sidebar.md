@@ -1,6 +1,8 @@
 #### Table of contents
 
 1. [Setup](#Setup)
-    - [Subsection a](#subsection-a)
-    - [Subsection b](#subsection-b)
-2. [Section 2](#section-2)
+      o [Import User System Directory](###Import User System Directory)
+      o [Measurement Time](###Measurement Time)
+    - [User UKF Design](##User UKF Design)
+      o [Parameter Initialization](###Parameter Initialization)
+      o [State Vector](###State Vector)
